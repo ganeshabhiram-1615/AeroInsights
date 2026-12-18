@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}<h2 class="mb-3">Flight Data Explorer</h2>
+<form class="panel mb-3 d-flex gap-2 align-items-end" method="get"><div><label class="form-label">Filter airline</label>
+<select class="form-select" name="airline"><option value="">All airlines</option>{% for a in airlines %}<option value="{{ a }}" {% if a==selected %}selected{% endif %}>{{ a }}</option>{% endfor %}</select></div><button class="btn btn-primary">Apply filter</button><a class="btn btn-outline-secondary" href="/explorer">Reset</a></form>
+<div class="panel table-responsive"><table class="table table-sm table-hover"><thead><tr><th>Airline</th><th>Flight</th><th>Origin</th><th>Destination</th><th>Departure delay</th><th>Arrival delay</th><th>Cancelled</th><th>Status</th></tr></thead>
+<tbody>{% for r in rows %}<tr>{% for k in ['airline','flight_number','origin_airport','destination_airport','departure_delay','arrival_delay','cancelled','delay_status'] %}<td>{{ r[k] }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>{% endblock %}

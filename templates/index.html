@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}Dashboard | AeroInsights{% endblock %}
+{% block content %}
+<div class="hero mb-4"><div><span class="eyebrow">FLIGHT OPERATIONS INTELLIGENCE</span><h1>Flight Delay Analytics</h1>
+<p>Explore airline performance, punctuality, cancellations and route-level patterns.</p></div></div>
+<div class="row g-3 mb-4">
+{% for label,value in [('Total flights',kpis.total),('Average arrival delay (min)',kpis.avg_delay),('Delayed flights (>15 min)',kpis.delayed),('Cancellation rate (%)',kpis.cancel_rate)] %}
+<div class="col-6 col-lg-3"><div class="kpi"><div class="text-secondary">{{ label }}</div><div class="metric">{{ "{:,.2f}".format(value) if value is number else value }}</div></div></div>{% endfor %}
+</div>
+<div class="row g-4">
+<div class="col-lg-6"><section class="panel"><h5>Airline average delay</h5><img class="chart" src="{{ url_for('static',filename='charts/airline_delays.png') }}" alt="Airline average delay chart"></section></div>
+<div class="col-lg-6"><section class="panel"><h5>Monthly delay trend</h5><img class="chart" src="{{ url_for('static',filename='charts/monthly_trend.png') }}" alt="Monthly trend chart"></section></div>
+<div class="col-lg-6"><section class="panel"><h5>Flight status distribution</h5><img class="chart" src="{{ url_for('static',filename='charts/flight_status.png') }}" alt="Flight status chart"></section></div>
+<div class="col-lg-6"><section class="panel"><h5>Delay reasons</h5><img class="chart" src="{{ url_for('static',filename='charts/delay_causes.png') }}" alt="Delay reasons chart"></section></div>
+<div class="col-12"><section class="panel"><h5>Airline / month delay heatmap</h5><img class="chart" src="{{ url_for('static',filename='charts/delay_heatmap.png') }}" alt="Delay heatmap"></section></div>
+<div class="col-12"><section class="panel"><h5>Top delayed routes</h5><img class="chart" src="{{ url_for('static',filename='charts/top_routes.png') }}" alt="Top routes chart"></section></div>
+</div>
+<div class="small text-secondary mt-3">On-time is defined as arrival delay of 15 minutes or less. Metrics are calculated from the loaded dataset sample.</div>
+{% endblock %}
